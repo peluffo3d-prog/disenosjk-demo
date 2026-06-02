@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseños JK — Puertas Corredizas a Medida</title>
+  <meta name="description" content="Fabricamos e instalamos puertas corredizas a medida en CABA y GBA. Sin obra. Precio al instante por WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0a0a0a;
+      --white:    #f5f4f0;
+      --gray-100: #ebebeb;
+      --gray-300: #c0c0c0;
+      --gray-500: #888;
+      --gray-700: #444;
+      --green-wa: #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+    body.intro-lock { overflow: hidden; }
+
+    /* ─── DOOR INTRO ─── */
+    .door-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+    }
+    .door-intro.gone { display: none; }
+    .door-panel {
+      flex: 1;
+      background: var(--black);
+      transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+      position: relative;
+    }
+    .door-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding-right: 40px;
+    }
+    .door-right {}
+    .door-seam {
+      position: absolute;
+      top: 0; bottom: 0;
+      right: 0;
+      width: 1px;
+      background: #1f1f1f;
+    }
+    .door-right .door-seam { right: auto; left: 0; }
+    .door-handle-bar {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 52px;
+      background: #2a2a2a;
+      border-radius: 2px;
+    }
+    .door-right .door-handle-bar { right: auto; left: 14px; }
+    .door-brand-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(44px, 6vw, 76px);
+      letter-spacing: -0.02em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .door-brand-text span { color: var(--gray-500); }
+    .door-tagline {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #444;
+      margin-top: 10px;
+      font-weight: 400;
+    }
+    .door-intro.opening .door-left  { transform: translateX(-100%); }
+    .door-intro.opening .door-right { transform: translateX(100%); }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 60px;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 22px; letter-spacing: -0.01em;
+      color: var(--black);
+    }
+    .nav-logo span { color: var(--gray-500); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      font-size: 13px; font-weight: 400;
+      color: var(--gray-700); text-decoration: none;
+      letter-spacing: 0.01em; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-cta {
+      background: var(--black) !important; color: var(--white) !important;
+      padding: 8px 18px; border-radius: 4px;
+      font-size: 13px !important; font-weight: 500 !important;
+    }
+
+    /* ─── HERO ─── */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; }
+    .hero-left {
+      padding: 80px 40px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gray-500); margin-bottom: 28px;
+    }
+    .hero-tag::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--gray-300);
+    }
+    .hero-title {
+      font-family: 'Inter', sans-serif; font-weight: 600;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 1.02; letter-spacing: -0.022em; margin-bottom: 28px;
+    }
+    .hero-title em { font-style: normal; color: var(--gray-500); }
+    .hero-sub {
+      font-size: 16px; font-weight: 300; color: var(--gray-700);
+      line-height: 1.65; max-width: 380px; margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--green-wa); color: #fff;
+      font-size: 14px; font-weight: 500;
+      padding: 14px 24px; border-radius: 6px;
+      text-decoration: none; font-family: 'Inter', sans-serif;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-wa:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-wa svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+    .btn-secondary {
+      font-size: 13px; color: var(--gray-700); text-decoration: none;
+      border-bottom: 1px solid var(--gray-300); padding-bottom: 2px; transition: color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--black); }
+    .hero-stats {
+      display: flex; gap: 32px;
+      margin-top: 56px; padding-top: 32px;
+      border-top: 1px solid var(--gray-100);
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 32px; letter-spacing: -0.01em; display: block;
+    }
+    .stat-label { font-size: 12px; color: var(--gray-500); font-weight: 300; }
+    .hero-right { background: var(--gray-100); position: relative; overflow: hidden; }
+    .hero-right img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(20%); display: block;
+    }
+    .hero-badge {
+      position: absolute; bottom: 32px; left: 32px;
+      background: var(--white); border-radius: 8px;
+      padding: 14px 18px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .hero-badge-title { font-size: 12px; font-weight: 500; }
+    .hero-badge-sub { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+    .dot-live {
+      display: inline-block; width: 8px; height: 8px;
+      background: var(--green-wa); border-radius: 50%;
+      margin-right: 6px; animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* ─── WHY ─── */
+    .why { background: var(--black); color: var(--white); padding: 80px 40px; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      border: 1px solid #222; border-radius: 8px;
+      overflow: hidden; margin-top: 48px;
+    }
+    .why-item { padding: 32px 28px; border-right: 1px solid #222; }
+    .why-item:last-child { border-right: none; }
+    .why-icon { font-size: 26px; margin-bottom: 16px; display: block; }
+    .why-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 17px; letter-spacing: -0.01em; margin-bottom: 8px;
+    }
+    .why-desc { font-size: 13px; color: var(--gray-500); line-height: 1.6; font-weight: 300; }
+
+    /* ─── SECTION HELPERS ─── */
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gray-500);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 20px; height: 1px; background: currentColor;
+    }
+    .section-title-lg {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(30px, 4.5vw, 52px);
+      letter-spacing: -0.025em; line-height: 1.02;
+    }
+
+    /* ─── BEFORE/AFTER ─── */
+    .beforeafter { padding: 80px 40px; background: var(--white); }
+    .ba-inner { max-width: 860px; margin: 48px auto 0; }
+    .ba-wrap {
+      position: relative; width: 100%; aspect-ratio: 16/9;
+      border-radius: 10px; overflow: hidden;
+      cursor: col-resize; user-select: none;
+      background: var(--gray-100);
+      touch-action: none;
+    }
+    .ba-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; pointer-events: none;
+    }
+    .ba-before-img { clip-path: inset(0 50% 0 0); }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 2px; background: rgba(255,255,255,0.9);
+      transform: translateX(-50%); z-index: 3; pointer-events: none;
+    }
+    .ba-btn {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 42px; height: 42px; background: var(--white);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18); z-index: 4; pointer-events: none;
+    }
+    .ba-btn svg { width: 18px; height: 18px; }
+    .ba-label {
+      position: absolute; bottom: 14px; z-index: 5;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(0,0,0,0.48); color: #fff;
+      padding: 4px 10px; border-radius: 3px; pointer-events: none;
+    }
+    .ba-label-before { left: 14px; }
+    .ba-label-after  { right: 14px; }
+    .ba-hint {
+      text-align: center; font-size: 12px; color: var(--gray-500);
+      margin-top: 14px; font-weight: 300;
+    }
+
+    /* ─── CATALOG ─── */
+    .catalog { padding: 80px 40px; background: var(--white); }
+    .catalog-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px; flex-wrap: wrap; gap: 16px;
+    }
+    .catalog-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+    }
+
+    /* ─── PROCESS ─── */
+    .process { background: var(--gray-100); padding: 80px 40px; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 56px; position: relative; }
+    .steps::before {
+      content: ''; position: absolute;
+      top: 28px; left: calc(100%/6); right: calc(100%/6);
+      height: 1px; background: var(--gray-300);
+    }
+    .step { padding: 0 24px; text-align: center; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px; position: relative; z-index: 1;
+    }
+    .step-title { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+    .step-desc { font-size: 13px; color: var(--gray-500); line-height: 1.65; font-weight: 300; }
+
+    /* ─── TESTIMONIOS ─── */
+    .proof { padding: 80px 40px; background: var(--white); }
+    .proof-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 48px; }
+    .proof-card { background: var(--gray-100); border-radius: 8px; padding: 24px 22px; }
+    .proof-stars { font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+    .proof-text { font-size: 14px; line-height: 1.65; color: var(--gray-700); font-weight: 300; margin-bottom: 20px; }
+    .proof-author { font-size: 12px; font-weight: 500; }
+    .proof-location { font-size: 11px; color: var(--gray-500); }
+
+    /* ─── COTIZACIÓN ─── */
+    .cotizacion { background: var(--gray-100); padding: 80px 40px; }
+    .cot-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start;
+      max-width: 1000px; margin: 48px auto 0;
+    }
+    .cot-perks { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .cot-perk { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--gray-700); }
+    .cot-perk-dot { color: var(--green-wa); font-weight: 700; }
+    .cot-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gray-500);
+    }
+    .fg input, .fg select, .fg textarea {
+      background: var(--white); border: 1px solid var(--gray-300);
+      border-radius: 6px; padding: 12px 14px;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400;
+      color: var(--black); outline: none;
+      transition: border-color 0.2s; width: 100%;
+      -webkit-appearance: none; appearance: none;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--black); }
+    .fg textarea { resize: vertical; min-height: 80px; }
+    .fg select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      padding-right: 38px; cursor: pointer;
+    }
+    .medidas-row { display: grid; grid-template-columns: 1fr 18px 1fr; gap: 8px; align-items: center; }
+    .medidas-sep { text-align: center; font-size: 13px; color: var(--gray-500); }
+    .btn-cot {
+      background: var(--black); color: var(--white); border: none;
+      border-radius: 6px; padding: 14px 24px;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+      cursor: pointer; display: flex; align-items: center;
+      gap: 10px; justify-content: center; width: 100%;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-cot:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-cot svg { width: 18px; height: 18px; fill: var(--white); }
+
+    /* ─── CTA FINAL ─── */
+    .cta-final {
+      background: var(--black); padding: 80px 40px;
+      text-align: center; color: var(--white);
+      position: relative; overflow: hidden;
+    }
+    .cta-final::before {
+      content: 'JK'; position: absolute;
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 320px; letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.03);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .cta-final .section-title-lg { color: var(--white); margin-bottom: 16px; position: relative; }
+    .cta-final p { font-size: 15px; color: var(--gray-500); font-weight: 300; margin-bottom: 36px; position: relative; }
+    .cta-final .btn-wa { display: inline-flex; position: relative; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--black); border-top: 1px solid #1a1a1a;
+      padding: 28px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 18px; letter-spacing: -0.01em; color: var(--white);
+    }
+    .footer-meta { font-size: 12px; color: var(--gray-700); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: var(--gray-700); text-decoration: none; }
+    .footer-links a:hover { color: var(--gray-300); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left > * { animation: fadeUp 0.6s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(5) { animation-delay: 0.5s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 48px 20px; }
+      .hero-right { height: 300px; }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .why-item { border-bottom: 1px solid #222; }
+      .steps { grid-template-columns: 1fr; gap: 32px; }
+      .steps::before { display: none; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .catalog, .beforeafter { padding: 48px 20px; }
+      .catalog-grid { grid-template-columns: repeat(2,1fr); }
+      .why, .process, .proof, .cta-final, .cotizacion { padding: 60px 20px; }
+      .footer { padding: 20px; }
+      .cot-inner { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="intro-lock">
+
+  <!-- ─── DOOR INTRO ─── -->
+  <div id="door-intro" class="door-intro">
+    <div class="door-panel door-left">
+      <div>
+        <div class="door-brand-text">Diseños <span>JK</span></div>
+        <div class="door-tagline">Fabricantes directos · CABA y GBA</div>
+      </div>
+      <div class="door-seam"></div>
+      <div class="door-handle-bar"></div>
+    </div>
+    <div class="door-panel door-right">
+      <div class="door-seam"></div>
+      <div class="door-handle-bar"></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">Diseños <span>JK</span></div>
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a href="#testimonios">Clientes</a>
+      <a href="#cotizar">Cotizá</a>
+      <!-- TODO: reemplazar con número real -->
+      <a href="https://wa.me/5491100000000?text=Hola!%20Vi%20la%20web%20y%20quiero%20consultar" class="nav-cta">Pedir cotización</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Fabricantes directos · CABA y GBA</div>
+      <h1 class="hero-title">
+        Puertas<br>
+        corredizas<br>
+        <em>a tu medida</em>
+      </h1>
+      <p class="hero-sub">Fabricamos e instalamos en tu casa, sin obra. Elegís el modelo, te damos el precio al instante.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5491100000000?text=Hola!%20Vi%20la%20web%20y%20quiero%20consultar" class="btn-wa">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Consultá ahora
+        </a>
+        <a href="#catalogo" class="btn-secondary">Ver modelos →</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">+500</span>
+          <!-- TODO: verificar número real -->
+          <span class="stat-label">Puertas instaladas</span>
+        </div>
+        <div>
+          <span class="stat-num">41K</span>
+          <span class="stat-label">Seguidores en IG</span>
+        </div>
+        <div>
+          <span class="stat-num">6 ctas</span>
+          <span class="stat-label">Cuotas en ML</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="./D_NQ_NP_2X_899444-MLA105475860641_012026-F.webp" alt="Puerta corrediza estilo granero instalada en living">
+      <div class="hero-badge">
+        <div class="hero-badge-title"><span class="dot-live"></span>Respondemos al instante</div>
+        <div class="hero-badge-sub">Lun–Sáb · 9 a 19 hs</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="section-label" style="color:#555">Por qué elegirnos</div>
+    <div class="section-title-lg" style="color:var(--white)">Fabricantes.<br>No revendedores.</div>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="why-icon">🏭</span>
+        <div class="why-title">Fabricación propia</div>
+        <p class="why-desc">Cada puerta se fabrica desde cero a tus medidas exactas. Sin stock genérico.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-icon">📐</span>
+        <div class="why-title">A medida</div>
+        <p class="why-desc">No adaptamos una puerta estándar. La tuya se fabrica desde el primer milímetro.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-icon">🚚</span>
+        <div class="why-title">Envío incluido</div>
+        <p class="why-desc">Llegamos a toda CABA y GBA. El precio que te damos es el precio final.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-icon">💳</span>
+        <div class="why-title">Hasta 6 cuotas</div>
+        <p class="why-desc">Pagá en cuotas sin interés a través de Mercado Libre. Sin burocracia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="beforeafter">
+    <div class="section-label">La diferencia que hacemos</div>
+    <div class="section-title-lg">Una puerta cambia<br>todo el ambiente</div>
+    <div class="ba-inner">
+      <div class="ba-wrap" id="ba-wrap">
+        <img class="ba-img" src="./D_NQ_NP_2X_899444-MLA105475860641_012026-F.webp" alt="Con Diseños JK — puerta corrediza premium">
+        <img class="ba-img ba-before-img" id="ba-before" src="./D_NQ_NP_2X_751131-MLA86242590762_062025-F.webp" alt="Puerta estándar sin diseño">
+        <div class="ba-divider" id="ba-divider">
+          <div class="ba-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 3 12 9 6"></polyline>
+              <polyline points="15 6 21 12 15 18"></polyline>
+            </svg>
+          </div>
+        </div>
+        <span class="ba-label ba-label-before">Puerta estándar</span>
+        <span class="ba-label ba-label-after">Diseños JK</span>
+      </div>
+      <p class="ba-hint">← Arrastrá para comparar →</p>
+    </div>
+  </section>
+
+  <!-- CATALOG — React -->
+  <section class="catalog" id="catalogo">
+    <div class="catalog-header">
+      <div>
+        <div class="section-label">Modelos disponibles</div>
+        <div class="section-title-lg">Catálogo</div>
+      </div>
+    </div>
+    <div id="catalog-root"></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="proceso">
+    <div class="section-label">Sin vueltas</div>
+    <div class="section-title-lg">Cómo funciona</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Nos escribís</div>
+        <p class="step-desc">Por WhatsApp o Instagram. Te respondemos al instante con precios y opciones.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Elegís el modelo</div>
+        <p class="step-desc">Te enviamos el catálogo completo y elegís el que va con tu espacio.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Te la instalamos</div>
+        <p class="step-desc">Coordinamos fecha, vamos a tu casa y dejamos todo listo. Sin obra, sin drama.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="proof" id="testimonios">
+    <div class="section-label">Lo que dicen nuestros clientes</div>
+    <div class="section-title-lg">+500 hogares<br>transformados</div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <!-- TODO: reemplazar con testimonios reales del highlight de IG -->
+        <p class="proof-text">"Excelente calidad. La puerta quedó perfecta en el baño, exactamente a medida. La instalación fue rápida y limpia."</p>
+        <div class="proof-author">Valeria M.</div>
+        <div class="proof-location">Morón, GBA Oeste</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-text">"No sabía que era tan fácil. Me mandaron fotos de todo el proceso. Pagué en cuotas y me ahorraron la obra completa."</p>
+        <div class="proof-author">Lucas T.</div>
+        <div class="proof-location">Palermo, CABA</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-text">"Vine por Instagram y no me arrepiento. Atención inmediata, precio justo y resultado increíble. Los recomiendo 100%."</p>
+        <div class="proof-author">Sofía R.</div>
+        <div class="proof-location">La Matanza, GBA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTIZACIÓN FORM -->
+  <section class="cotizacion" id="cotizar">
+    <div class="section-label">Sin compromiso</div>
+    <div class="cot-inner">
+      <div>
+        <div class="section-title-lg">Pedí tu<br>cotización</div>
+        <p style="font-size:15px;color:var(--gray-700);font-weight:300;line-height:1.65;margin-top:16px">
+          Completá el formulario y te respondemos al instante por WhatsApp con precio y disponibilidad.
+        </p>
+        <div class="cot-perks">
+          <div class="cot-perk"><span class="cot-perk-dot">✓</span> Respuesta en menos de 5 minutos</div>
+          <div class="cot-perk"><span class="cot-perk-dot">✓</span> Precio exacto según tu medida</div>
+          <div class="cot-perk"><span class="cot-perk-dot">✓</span> Sin obra, sin visita previa obligatoria</div>
+        </div>
+      </div>
+      <form class="cot-form" onsubmit="enviarCotizacion(event)">
+        <div class="form-row">
+          <div class="fg">
+            <label>Tu nombre</label>
+            <input type="text" id="f-nombre" placeholder="Ej: Valeria" required>
+          </div>
+          <div class="fg">
+            <label>WhatsApp</label>
+            <input type="tel" id="f-tel" placeholder="11 2345 6789" required>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Ambiente</label>
+          <select id="f-ambiente" required>
+            <option value="" disabled selected>Seleccioná el ambiente</option>
+            <option value="baño">Baño</option>
+            <option value="dormitorio">Dormitorio</option>
+            <option value="living / comedor">Living / comedor</option>
+            <option value="cocina">Cocina</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Medidas del hueco (cm)</label>
+          <div class="medidas-row">
+            <input type="number" id="f-ancho" placeholder="Ancho" min="30" max="600">
+            <span class="medidas-sep">×</span>
+            <input type="number" id="f-alto" placeholder="Alto" min="30" max="400">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Comentario (opcional)</label>
+          <textarea id="f-comentario" placeholder="Ej: quiero vidrio esmerilado, el hueco no tiene marco..."></textarea>
+        </div>
+        <button type="submit" class="btn-cot">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="section-label" style="justify-content:center;color:#444">Empezá hoy</div>
+    <div class="section-title-lg">¿Querés renovar<br>tu espacio?</div>
+    <p>Escribinos y en minutos te damos precio. Sin compromiso.</p>
+    <a href="https://wa.me/5491100000000?text=Hola!%20Vi%20la%20web%20y%20quiero%20consultar" class="btn-wa">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Consultá por WhatsApp
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">Diseños JK</div>
+    <div class="footer-meta">CABA y GBA · Fabricantes directos</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/disenosjk_">Instagram</a>
+      <a href="https://www.mercadolibre.com.ar/pagina/diseosjk">Mercado Libre</a>
+      <!-- TODO: reemplazar con número real -->
+      <a href="https://wa.me/5491100000000">WhatsApp</a>
+    </div>
+  </footer>
+
+  <!-- VANILLA JS -->
+  <script>
+    // ─── DOOR INTRO ───
+    (function () {
+      var intro = document.getElementById('door-intro');
+      if (sessionStorage.getItem('jk_intro_seen')) {
+        intro.classList.add('gone');
+        document.body.classList.remove('intro-lock');
+        return;
+      }
+      // Brief pause so the font loads, then open
+      setTimeout(function () {
+        intro.classList.add('opening');
+      }, 750);
+      // Hide after panels have slid out (750ms delay + 1000ms transition)
+      setTimeout(function () {
+        intro.classList.add('gone');
+        document.body.classList.remove('intro-lock');
+        sessionStorage.setItem('jk_intro_seen', '1');
+      }, 1900);
+    })();
+
+    // ─── BEFORE/AFTER SLIDER ───
+    (function () {
+      var wrap    = document.getElementById('ba-wrap');
+      var before  = document.getElementById('ba-before');
+      var divider = document.getElementById('ba-divider');
+
+      function apply(pct) {
+        pct = Math.max(2, Math.min(98, pct));
+        before.style.clipPath = 'inset(0 ' + (100 - pct).toFixed(1) + '% 0 0)';
+        divider.style.left    = pct.toFixed(1) + '%';
+      }
+
+      function pct(clientX) {
+        var r = wrap.getBoundingClientRect();
+        return ((clientX - r.left) / r.width) * 100;
+      }
+
+      wrap.addEventListener('pointerdown', function (e) {
+        wrap.setPointerCapture(e.pointerId);
+        apply(pct(e.clientX));
+        e.preventDefault();
+      });
+      wrap.addEventListener('pointermove', function (e) {
+        if (!wrap.hasPointerCapture(e.pointerId)) return;
+        apply(pct(e.clientX));
+      });
+      wrap.addEventListener('pointerup',     function (e) { wrap.releasePointerCapture(e.pointerId); });
+      wrap.addEventListener('pointercancel', function (e) { wrap.releasePointerCapture(e.pointerId); });
+
+      apply(50);
+    })();
+
+    // ─── COTIZACIÓN FORM ───
+    function enviarCotizacion(e) {
+      e.preventDefault();
+      var nombre     = document.getElementById('f-nombre').value.trim();
+      var tel        = document.getElementById('f-tel').value.trim();
+      var ambiente   = document.getElementById('f-ambiente').value;
+      var ancho      = document.getElementById('f-ancho').value;
+      var alto       = document.getElementById('f-alto').value;
+      var comentario = document.getElementById('f-comentario').value.trim();
+
+      var msg = 'Hola! Quiero pedir una cotización.\n';
+      msg += '👤 Nombre: ' + nombre + '\n';
+      msg += '📱 Teléfono: ' + tel + '\n';
+      if (ambiente)        msg += '🚪 Ambiente: ' + ambiente + '\n';
+      if (ancho && alto)   msg += '📐 Medidas: ' + ancho + ' cm × ' + alto + ' cm\n';
+      if (comentario)      msg += '💬 ' + comentario + '\n';
+      msg += '\n(Enviado desde disenosjk.com)';
+
+      // TODO: reemplazar con número real
+      window.open('https://wa.me/5491100000000?text=' + encodeURIComponent(msg), '_blank');
+    }
+  </script>
+
+  <!-- ─── REACT: Catálogo ─── -->
+  <script type="text/babel">
+    const WA_NUMBER = "5491100000000"; // TODO: reemplazar
+
+    const PRODUCTS = [
+      { id:1, name:"Corredera Lisa Blanca",   room:"living",     tag:"Más vendido",
+        src:"./D_NQ_NP_2X_934128-MLA93020105253_092025-F.webp" },
+      { id:2, name:"Corredera para Baño",     room:"baño",       tag:null,
+        src:"./D_NQ_NP_2X_751131-MLA86242590762_062025-F.webp" },
+      { id:3, name:"Plegable Doble Hoja",     room:"dormitorio", tag:"Nueva",
+        src:"./D_NQ_NP_2X_899444-MLA105475860641_012026-F.webp" },
+      { id:4, name:"Minimalista Durlock",     room:"dormitorio", tag:null,
+        src:"./D_NQ_NP_2X_751131-MLA86242590762_062025-F.webp" },
+      { id:5, name:"Estilo Granero",          room:"living",     tag:null,
+        src:"./D_NQ_NP_2X_899444-MLA105475860641_012026-F.webp" },
+      { id:6, name:"Corredera Vidriada",      room:"baño",       tag:null,
+        src:"./D_NQ_NP_2X_934128-MLA93020105253_092025-F.webp" },
+    ];
+
+    const FILTERS = [
+      { label:"Todos",      value:"todos" },
+      { label:"Baño",       value:"baño" },
+      { label:"Dormitorio", value:"dormitorio" },
+      { label:"Living",     value:"living" },
+    ];
+
+    function ProductCard({ product }) {
+      const [hovered, setHovered] = React.useState(false);
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hola! Me interesa el modelo ' + product.name)}`;
+      return (
+        <div style={{ cursor:"pointer", transform: hovered ? "translateY(-3px)" : "translateY(0)", transition:"transform 0.25s" }}
+          onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+          <div style={{ aspectRatio:"3/4", overflow:"hidden", borderRadius:"6px", background:"var(--gray-100)", position:"relative" }}>
+            {product.tag && (
+              <span style={{ position:"absolute", top:"14px", left:"14px", fontSize:"10px", fontWeight:"500",
+                letterSpacing:"0.08em", textTransform:"uppercase", background:"var(--white)", color:"var(--black)",
+                padding:"4px 10px", borderRadius:"3px", zIndex:2 }}>{product.tag}</span>
+            )}
+            <img src={product.src} alt={product.name} style={{ width:"100%", height:"100%", objectFit:"cover",
+              filter: hovered ? "grayscale(0%)" : "grayscale(15%)",
+              transform: hovered ? "scale(1.04)" : "scale(1)",
+              transition:"transform 0.4s ease, filter 0.3s", display:"block" }} />
+            <div style={{ position:"absolute", inset:0,
+              background: hovered ? "rgba(10,10,10,0.32)" : "rgba(10,10,10,0)",
+              transition:"background 0.3s", display:"flex", alignItems:"flex-end", padding:"20px", borderRadius:"6px" }}>
+              <a href={waUrl} style={{ opacity: hovered ? 1 : 0,
+                transform: hovered ? "translateY(0)" : "translateY(8px)",
+                transition:"all 0.25s", background:"var(--white)", color:"var(--black)",
+                fontSize:"12px", fontWeight:"500", padding:"9px 16px", borderRadius:"4px",
+                textDecoration:"none", fontFamily:"'Inter', sans-serif", whiteSpace:"nowrap",
+                pointerEvents: hovered ? "auto" : "none" }}>
+                Pedir este modelo →
+              </a>
+            </div>
+          </div>
+          <div style={{ marginTop:"14px" }}>
+            <div style={{ fontSize:"14px", fontWeight:"500", marginBottom:"4px", fontFamily:"'Inter',sans-serif" }}>
+              {product.name}
+            </div>
+            <div style={{ fontSize:"12px", color:"var(--gray-500)", fontWeight:"300", textTransform:"capitalize", fontFamily:"'Inter',sans-serif" }}>
+              {product.room}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function Catalog() {
+      const [active, setActive] = React.useState("todos");
+      const visible = active === "todos" ? PRODUCTS : PRODUCTS.filter(p => p.room === active);
+      return (
+        <div>
+          <div style={{ display:"flex", gap:"8px", flexWrap:"wrap", marginBottom:"40px" }}>
+            {FILTERS.map(f => (
+              <button key={f.value} onClick={() => setActive(f.value)} style={{
+                fontSize:"12px", padding:"6px 16px",
+                border:`1px solid ${active === f.value ? "var(--black)" : "var(--gray-300)"}`,
+                borderRadius:"20px", cursor:"pointer",
+                background: active === f.value ? "var(--black)" : "transparent",
+                color: active === f.value ? "var(--white)" : "var(--gray-700)",
+                transition:"all 0.2s", fontFamily:"'Inter', sans-serif",
+              }}>{f.label}</button>
+            ))}
+          </div>
+          <div className="catalog-grid">
+            {visible.map(p => <ProductCard key={p.id} product={p} />)}
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("catalog-root")).render(<Catalog />);
+  </script>
+</body>
+</html>
