@@ -400,22 +400,87 @@
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
-      .nav { padding: 0 20px; }
+
+      /* NAV */
+      .nav { padding: 0 16px; height: 52px; }
       .nav-links a:not(.nav-cta) { display: none; }
+      .nav-logo { font-size: 18px; }
+      .nav-cta { font-size: 12px !important; padding: 7px 12px !important; }
+
+      /* DOOR INTRO */
+      .door-brand-text { font-size: clamp(28px, 8vw, 44px); }
+      .door-left { padding-right: 20px; }
+      .door-tagline { font-size: 9px; letter-spacing: 0.12em; }
+
+      /* HERO */
       .hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-left { padding: 48px 20px; }
-      .hero-right { height: 300px; }
-      .why-grid { grid-template-columns: repeat(2,1fr); }
-      .why-item { border-bottom: 1px solid #222; }
-      .steps { grid-template-columns: 1fr; gap: 32px; }
+      .hero-right { height: 240px; order: -1; }
+      .hero-left { padding: 32px 20px 40px; }
+      .hero-title { font-size: clamp(34px, 9vw, 48px); line-height: 1.05; margin-bottom: 16px; }
+      .hero-sub { font-size: 14px; margin-bottom: 28px; max-width: 100%; }
+      .hero-actions { gap: 12px; }
+      .btn-wa { font-size: 13px; padding: 13px 18px; }
+      .hero-stats { gap: 0; margin-top: 28px; padding-top: 20px; }
+      .hero-stats > div { flex: 1; text-align: center; padding: 0 8px; border-right: 1px solid var(--gray-100); }
+      .hero-stats > div:last-child { border-right: none; }
+      .stat-num { font-size: 24px; }
+      .stat-label { font-size: 10px; }
+      .hero-badge { bottom: 12px; left: 12px; padding: 10px 14px; }
+      .hero-badge-title { font-size: 11px; }
+
+      /* WHY */
+      .why { padding: 52px 20px; }
+      .section-title-lg { font-size: clamp(26px, 7.5vw, 40px); }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .why-item { border-right: none !important; border-bottom: 1px solid #222; padding: 24px 18px; }
+      .why-item:nth-child(odd) { border-right: 1px solid #222 !important; }
+      .why-item:nth-child(3),
+      .why-item:nth-child(4) { border-bottom: none; }
+
+      /* BEFORE/AFTER */
+      .beforeafter { padding: 52px 20px; }
+      .ba-inner { margin-top: 28px; }
+      .ba-wrap { aspect-ratio: 4/3; border-radius: 8px; }
+      .ba-label { font-size: 10px; padding: 3px 8px; }
+      .ba-hint { font-size: 11px; margin-top: 10px; }
+
+      /* CATALOG */
+      .catalog { padding: 52px 20px; }
+      .catalog-header { margin-bottom: 28px; }
+      .catalog-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+
+      /* PROCESS */
+      .process { padding: 52px 20px; }
+      .steps { grid-template-columns: 1fr; gap: 36px; }
       .steps::before { display: none; }
-      .proof-grid { grid-template-columns: 1fr; }
-      .catalog, .beforeafter { padding: 48px 20px; }
-      .catalog-grid { grid-template-columns: repeat(2,1fr); }
-      .why, .process, .proof, .cta-final, .cotizacion { padding: 60px 20px; }
-      .footer { padding: 20px; }
-      .cot-inner { grid-template-columns: 1fr; gap: 32px; }
+      .step { padding: 0; text-align: left; display: flex; align-items: flex-start; gap: 20px; }
+      .step-num { width: 44px; height: 44px; font-size: 17px; flex-shrink: 0; margin: 0; }
+      .step-text { padding-top: 4px; }
+
+      /* TESTIMONIOS */
+      .proof { padding: 52px 20px; }
+      .proof-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+
+      /* COTIZACIÓN */
+      .cotizacion { padding: 52px 20px; }
+      .cot-inner { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
       .form-row { grid-template-columns: 1fr; }
+      .medidas-row { grid-template-columns: 1fr 14px 1fr; }
+      .fg input, .fg select, .fg textarea { font-size: 16px; } /* evita zoom en iOS */
+
+      /* CTA FINAL */
+      .cta-final { padding: 60px 20px; }
+      .cta-final::before { font-size: 160px; }
+      .cta-final .btn-wa { width: 100%; justify-content: center; }
+
+      /* FOOTER */
+      .footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 14px; }
+      .footer-links { gap: 16px; }
+    }
+
+    /* pasos con layout flex en mobile */
+    @media (max-width: 768px) {
+      .step-title { margin-bottom: 6px; }
     }
   </style>
 </head>
@@ -561,18 +626,24 @@
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <div class="step-title">Nos escribís</div>
-        <p class="step-desc">Por WhatsApp o Instagram. Te respondemos al instante con precios y opciones.</p>
+        <div class="step-text">
+          <div class="step-title">Nos escribís</div>
+          <p class="step-desc">Por WhatsApp o Instagram. Te respondemos al instante con precios y opciones.</p>
+        </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <div class="step-title">Elegís el modelo</div>
-        <p class="step-desc">Te enviamos el catálogo completo y elegís el que va con tu espacio.</p>
+        <div class="step-text">
+          <div class="step-title">Elegís el modelo</div>
+          <p class="step-desc">Te enviamos el catálogo completo y elegís el que va con tu espacio.</p>
+        </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <div class="step-title">Te la instalamos</div>
-        <p class="step-desc">Coordinamos fecha, vamos a tu casa y dejamos todo listo. Sin obra, sin drama.</p>
+        <div class="step-text">
+          <div class="step-title">Te la instalamos</div>
+          <p class="step-desc">Coordinamos fecha, vamos a tu casa y dejamos todo listo. Sin obra, sin drama.</p>
+        </div>
       </div>
     </div>
   </section>
